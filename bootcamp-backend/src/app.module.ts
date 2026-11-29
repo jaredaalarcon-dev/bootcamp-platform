@@ -42,6 +42,7 @@ import { QuizQuestion } from './quizzes/entities/quiz-question.entity';
 import { QuizAttempt } from './quizzes/entities/quiz-attempt.entity';
 import { QuizzesModule } from './quizzes/quizzes.module';
 import { IntegrationsModule } from './integrations/integrations.module';
+import { AccessModule } from './access/access.module';
 
 @Module({
   imports: [
@@ -104,6 +105,7 @@ import { IntegrationsModule } from './integrations/integrations.module';
     CommunityModule,
     QuizzesModule,
     IntegrationsModule,
+    AccessModule,
   ],
   controllers: [HealthController],
   providers: [],

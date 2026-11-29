@@ -63,7 +63,7 @@ export default function CertificatesPage() {
 
   return (
     <StudentLayout>
-      <div className="p-6 space-y-8 max-w-6xl mx-auto">
+      <div className="p-4 sm:p-6 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
           <div>
             <h1 className="font-brand text-[#00C0E7] text-2xl uppercase tracking-wide">Mis Certificados</h1>

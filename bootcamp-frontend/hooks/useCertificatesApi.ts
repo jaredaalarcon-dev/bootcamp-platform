@@ -111,7 +111,7 @@ export const certificatesApi = {
       return {
         ok: false as const,
         error: mensaje(err, "No se pudo cargar el documento"),
-        code: d.code as "EXAMEN_FINAL" | "PERFIL_INCOMPLETO" | undefined,
+        code: d.code as "EXAMEN_FINAL" | "PERFIL_INCOMPLETO" | "ACCESO_PENDIENTE" | undefined,
         quizId: d.quizId,
       };
     }

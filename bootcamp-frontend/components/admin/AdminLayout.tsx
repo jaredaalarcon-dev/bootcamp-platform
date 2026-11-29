@@ -9,6 +9,7 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { TermsGate } from "@/components/legal/TermsGate";
 import { questionsApi } from "@/hooks/useCommunityApi";
+import { adminAccessApi, EVENTO_ACCESO } from "@/hooks/useAccessApi";
 
 const NAV = [
   {
@@ -31,6 +32,11 @@ const NAV = [
     href: "/admin/users",
     label: "Usuarios y Roles",
     icon: <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>,
+  },
+  {
+    href: "/admin/access",
+    label: "Aprobar Alumnos",
+    icon: <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" /></svg>,
   },
   {
     href: "/admin/payments",
@@ -98,6 +104,17 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
     return () => { clearInterval(t); window.removeEventListener(EVENTO_PREGUNTAS, contar); };
   }, [pathname]);
 
+  // Alumnos esperando aprobación (insignia en el menú)
+  const [porAprobar, setPorAprobar] = useState(0);
+  useEffect(() => {
+    if (pathname === "/admin/login") return;
+    const contar = () => adminAccessApi.counts().then((c) => setPorAprobar(c.pendientes)).catch(() => {});
+    contar();
+    const t = setInterval(() => { if (document.visibilityState === "visible") contar(); }, 120_000);
+    window.addEventListener(EVENTO_ACCESO, contar);
+    return () => { clearInterval(t); window.removeEventListener(EVENTO_ACCESO, contar); };
+  }, [pathname]);
+
   const handleLogout = () => { logout(); router.push("/admin/login"); };
 
   const isActive = (href: string, exact?: boolean) =>
@@ -123,8 +140,13 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
               }`}>
               <span className={active ? "text-[#00C0E7]" : "text-gray-500"}>{item.icon}</span>
               <span className="flex-1">{item.label}</span>
+              {item.href === "/admin/access" && porAprobar > 0 && (
+                <span className="t-fijo min-w-[20px] h-5 px-1.5 rounded-full bg-amber-500 text-black text-[11px] leading-5 text-center" aria-label={`${porAprobar} alumnos por aprobar`}>
+                  {porAprobar > 99 ? "99+" : porAprobar}
+                </span>
+              )}
               {item.href === "/admin/community" && pendientes > 0 && (
-                <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-[#E31E24] text-white text-[11px] font-bold leading-5 text-center" aria-label={`${pendientes} preguntas sin responder`}>
+                <span className="t-fijo min-w-[20px] h-5 px-1.5 rounded-full bg-[#E31E24] text-white text-[11px] font-bold leading-5 text-center" aria-label={`${pendientes} preguntas sin responder`}>
                   {pendientes > 99 ? "99+" : pendientes}
                 </span>
               )}
@@ -167,7 +189,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="flex h-screen bg-[#0d0d0d] overflow-hidden">
+    <div className="zona-app flex h-screen bg-[#0d0d0d] overflow-hidden">
       <TermsGate />
       {/* Sidebar desktop */}
       <div className="hidden lg:flex lg:w-60 lg:flex-col lg:shrink-0">{sidebar}</div>

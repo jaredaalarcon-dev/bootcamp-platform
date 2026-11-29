@@ -31,7 +31,12 @@ CREATE TABLE public.profiles (
     first_name character varying(100),
     last_name character varying(100),
     role_id uuid REFERENCES public.roles(id),
-    created_at timestamp with time zone DEFAULT now() NOT NULL
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    -- Aprobación de alumnos: el contenido se abre cuando el admin aprueba la cuenta
+    access_status character varying(20) DEFAULT 'pendiente' NOT NULL
+        CONSTRAINT profiles_access_status_check CHECK (access_status IN ('pendiente', 'aprobado', 'bloqueado')),
+    access_updated_at timestamp with time zone,
+    access_updated_by uuid
 );
 
 -- 2. Tablas del backend ──────────────────────────────────────────────────────

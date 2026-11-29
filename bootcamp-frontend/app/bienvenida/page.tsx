@@ -10,8 +10,8 @@ import { ThemeToggle } from "@/components/ui/ThemeToggle";
 const PASOS = [
   { n: "1", titulo: "Confirma tu correo", texto: "Te enviamos un enlace de confirmación. Si no lo ves, revisa la carpeta de spam o promociones." },
   { n: "2", titulo: "Inicia sesión", texto: "Entra con tu correo y contraseña para ver tu panel." },
-  { n: "3", titulo: "Elige tu curso", texto: "En «Explorar cursos» pulsa Inscribirme. Avanza a tu ritmo; tu progreso se guarda solo." },
-  { n: "4", titulo: "Obtén tu constancia", texto: "Al completar el 100 % descargas gratis tu constancia. El certificado oficial se solicita por WhatsApp." },
+  { n: "3", titulo: "Solicita tu acceso", texto: "Ya puedes explorar los cursos. Para ver los videos y materiales, escríbenos por WhatsApp con tu nombre y correo registrados y te activamos." },
+  { n: "4", titulo: "Aprende y obtén tu constancia", texto: "Con tu cuenta aprobada te inscribes, avanzas a tu ritmo y al completar el 100 % descargas tu constancia." },
 ];
 
 export default function BienvenidaPage() {

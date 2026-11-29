@@ -266,7 +266,7 @@ function Resenas() {
 export default function AdminCommunityPage() {
   const [vista, setVista] = useState<Vista>("preguntas");
   return (
-    <div className="p-4 sm:p-6 max-w-5xl mx-auto space-y-5">
+    <div className="p-4 sm:p-6 space-y-5">
       <div>
         <h1 className="font-brand text-[#00C0E7] text-2xl uppercase tracking-wide">Preguntas y reseñas</h1>
         <p className="text-gray-500 text-sm mt-1">Responde las dudas de los alumnos en cada lección y revisa lo que opinan de los cursos.</p>

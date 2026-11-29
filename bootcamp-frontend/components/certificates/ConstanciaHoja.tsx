@@ -34,7 +34,7 @@ function Sello() {
       </defs>
       <circle cx="100" cy="100" r="97" fill="url(#selloFondo)" stroke={CIAN} strokeWidth="4" />
       <circle cx="100" cy="100" r="88" fill="none" stroke={ROJO} strokeWidth="1.6" strokeDasharray="3 3" />
-      <text fill="#111111" fontSize="12" fontWeight="700" style={{ fontFamily: "Anton, Impact, sans-serif" }}>
+      <text fill="#111111" fontSize="12" fontWeight="700" style={{ fontFamily: "var(--fuente)" }}>
         <textPath href="#arcoConst" textLength="464" lengthAdjust="spacingAndGlyphs">
           SOLUCIONES INTEGRALES JB ★ CONSTANCIA VERIFICADA ★
         </textPath>
@@ -120,7 +120,7 @@ export function ConstanciaHoja({ cert, fecha, dominio, firma }: Props) {
         <p className="text-gray-600" style={{ fontSize: "1.32cqw", marginTop: "2.6cqw" }}>
           <b className="text-[#0d0d0d]">Soluciones Integrales JB</b> hace constar que:
         </p>
-        <p className="font-bold leading-tight text-[#0d0d0d]" style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "3.7cqw", marginTop: "0.5cqw" }}>
+        <p className="font-bold leading-tight text-[#0d0d0d]" style={{ fontSize: "3.7cqw", marginTop: "0.5cqw" }}>
           {cert.studentName}
         </p>
         <div style={{ height: "0.18cqw", width: "100%", marginTop: "0.5cqw", background: `linear-gradient(90deg, ${CIAN}, ${CIAN} 60%, transparent)` }} />

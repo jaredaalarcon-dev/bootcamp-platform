@@ -6,6 +6,7 @@ import { AdminAuthGuard } from '../auth/guards/admin-auth.guard';
 import { QuestionsService } from './questions.service';
 import { ReviewsService } from './reviews.service';
 import { AnswerQuestionDto, AskQuestionDto, ReviewDto, ReviewVisibilityDto } from './dto/community.dto';
+import { AccesoAprobadoGuard } from '../access/access.guard';
 
 @ApiTags('Comunidad (alumno)')
 @Controller('community')
@@ -23,7 +24,7 @@ export class CommunityController {
 
   @Get('lessons/:lessonId/questions')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, AccesoAprobadoGuard)
   @ApiOperation({ summary: 'Preguntas de una lección' })
   async lessonQuestions(@Request() req: any, @Param('lessonId', ParseUUIDPipe) lessonId: string) {
     return { success: true, data: await this.questions.listForLesson(req.user.sub, lessonId) };
@@ -31,7 +32,7 @@ export class CommunityController {
 
   @Post('lessons/:lessonId/questions')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, AccesoAprobadoGuard)
   @ApiOperation({ summary: 'Hacer una pregunta en una lección' })
   async ask(@Request() req: any, @Param('lessonId', ParseUUIDPipe) lessonId: string, @Body() dto: AskQuestionDto) {
     return { success: true, data: await this.questions.ask(req.user.sub, lessonId, dto.question) };
@@ -55,7 +56,7 @@ export class CommunityController {
 
   @Put('courses/:courseId/review')
   @ApiBearerAuth()
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, AccesoAprobadoGuard)
   @ApiOperation({ summary: 'Crear o editar mi reseña' })
   async review(@Request() req: any, @Param('courseId', ParseUUIDPipe) courseId: string, @Body() dto: ReviewDto) {
     return { success: true, data: await this.reviews.upsert(req.user.sub, courseId, dto.rating, dto.comment) };

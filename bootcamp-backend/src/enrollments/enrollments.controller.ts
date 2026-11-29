@@ -12,6 +12,7 @@ import {
 import { EnrollmentsService } from './enrollments.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
+import { AccesoAprobadoGuard } from '../access/access.guard';
 
 @ApiTags('Enrollments')
 @ApiBearerAuth()
@@ -21,6 +22,7 @@ export class EnrollmentsController {
   constructor(private readonly enrollmentsService: EnrollmentsService) {}
 
   @Post()
+  @UseGuards(AccesoAprobadoGuard)
   @ApiOperation({ summary: 'Inscribirse a un curso' })
   async create(@Request() req: any, @Body() body: { courseId: string }) {
     // El JWT trae 'sub', no 'id'. Con req.user.id llegaba undefined

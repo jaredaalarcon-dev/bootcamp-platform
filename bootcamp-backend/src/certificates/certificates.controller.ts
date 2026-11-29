@@ -22,6 +22,7 @@ import type { ArchivoFoto } from './certificates.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AdminAuthGuard } from '../auth/guards/admin-auth.guard';
 import { AdminBorrarDatosDto, SaveCertificateProfileDto } from './dto/certificate-profile.dto';
+import { AccesoAprobadoGuard } from '../access/access.guard';
 
 @ApiTags('Certificates')
 @ApiBearerAuth()
@@ -74,6 +75,7 @@ export class CertificatesController {
   }
 
   @Get('course/:courseId')
+  @UseGuards(AccesoAprobadoGuard)
   @ApiOperation({ summary: 'Certificado (pagado) o constancia (gratis) de un curso completado' })
   async getCertificate(
     @Request() req: any,

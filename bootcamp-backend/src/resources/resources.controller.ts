@@ -31,6 +31,7 @@ import {
   UploadResourceDto,
 } from './dto/resource.dto';
 import type { ArchivoSubido } from '../upload/upload.service';
+import { AccesoAprobadoGuard } from '../access/access.guard';
 
 @ApiTags('Resources')
 @ApiBearerAuth()
@@ -50,6 +51,7 @@ export class ResourcesController {
   }
 
   @Get(':id/download')
+  @UseGuards(AccesoAprobadoGuard)
   @ApiOperation({ summary: 'Obtener enlace temporal de descarga (60 s)' })
   async download(@Request() req: any, @Param('id', ParseUUIDPipe) id: string) {
     const data = await this.resourcesService.getDownloadUrl(id, req.user);

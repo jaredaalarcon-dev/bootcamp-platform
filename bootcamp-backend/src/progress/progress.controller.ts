@@ -11,6 +11,7 @@ import {
 import { ProgressService } from './progress.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
+import { AccesoAprobadoGuard } from '../access/access.guard';
 
 @ApiTags('Progress')
 @ApiBearerAuth()
@@ -38,6 +39,7 @@ export class ProgressController {
   }
 
   @Post('lesson/:lessonId')
+  @UseGuards(AccesoAprobadoGuard)
   @ApiOperation({ summary: 'Marcar o desmarcar una lección como vista' })
   async marcar(
     @Request() req: any,

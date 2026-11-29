@@ -119,7 +119,7 @@ export default function Home() {
               </span>
             </Aparecer>
             <Aparecer retraso={80}>
-              <h1 className="mt-5 font-brand uppercase leading-[0.92] text-[42px] sm:text-6xl xl:text-7xl lp-titulo">
+              <h1 className="mt-5 font-brand font-extrabold uppercase leading-[0.98] tracking-[-0.03em] text-[34px] sm:text-5xl xl:text-6xl lp-titulo">
                 Aprende <span className="lp-degradado">tecnología</span>
                 <br />que te abre puertas
               </h1>

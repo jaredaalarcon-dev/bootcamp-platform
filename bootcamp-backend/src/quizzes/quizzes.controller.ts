@@ -5,6 +5,7 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AdminAuthGuard } from '../auth/guards/admin-auth.guard';
 import { QuizzesService } from './quizzes.service';
 import { SaveQuizDto, SubmitQuizDto } from './dto/quiz.dto';
+import { AccesoAprobadoGuard } from '../access/access.guard';
 
 @ApiTags('Cuestionarios (alumno)')
 @ApiBearerAuth()
@@ -20,12 +21,14 @@ export class QuizzesController {
   }
 
   @Get(':id')
+  @UseGuards(AccesoAprobadoGuard)
   @ApiOperation({ summary: 'Preguntas del cuestionario (sin respuestas)' })
   async one(@Request() req: any, @Param('id', ParseUUIDPipe) id: string) {
     return { success: true, data: await this.quizzes.getForStudent(req.user.sub, id) };
   }
 
   @Post(':id/attempts')
+  @UseGuards(AccesoAprobadoGuard)
   @ApiOperation({ summary: 'Enviar mis respuestas y obtener la nota' })
   async submit(@Request() req: any, @Param('id', ParseUUIDPipe) id: string, @Body() dto: SubmitQuizDto) {
     return { success: true, data: await this.quizzes.submit(req.user.sub, id, dto.answers) };

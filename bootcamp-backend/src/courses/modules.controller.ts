@@ -8,31 +8,44 @@ import {
   Param,
   Delete,
   UseGuards,
+  Request,
 } from '@nestjs/common';
 import { ModulesService } from './modules.service';
 import { CreateModuleDto, UpdateModuleDto } from './dto/create-module.dto';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AdminAuthGuard } from '../auth/guards/admin-auth.guard';
+import { OptionalJwtAuthGuard } from '../auth/guards/optional-jwt.guard';
+import { AccessService } from '../access/access.service';
+import { ocultarModulo } from '../access/ocultar-contenido';
 
 @ApiTags('Modules')
 @ApiBearerAuth()
 @Controller('modules')
 export class ModulesController {
-  constructor(private readonly modulesService: ModulesService) {}
+  constructor(
+    private readonly modulesService: ModulesService,
+    private readonly access: AccessService,
+  ) {}
 
   // OJO: las rutas con texto fijo van ANTES que las de ':id',
   // porque Nest resuelve en el orden en que están declaradas.
   @Get('course/:courseId')
-  @ApiOperation({ summary: 'Módulos de un curso, con lecciones y videos' })
-  findByCourse(@Param('courseId') courseId: string) {
-    return this.modulesService.findByCourse(courseId);
+  @UseGuards(OptionalJwtAuthGuard)
+  @ApiOperation({ summary: 'Módulos de un curso, con lecciones y videos (sin aprobación: sin videos)' })
+  async findByCourse(@Request() req: any, @Param('courseId') courseId: string) {
+    const modulos = await this.modulesService.findByCourse(courseId);
+    if (!(await this.access.tieneAcceso(req.user))) modulos.forEach(ocultarModulo);
+    return modulos;
   }
 
   @Get(':id')
-  @ApiOperation({ summary: 'Obtener un módulo' })
-  findOne(@Param('id') id: string) {
-    return this.modulesService.findOne(id);
+  @UseGuards(OptionalJwtAuthGuard)
+  @ApiOperation({ summary: 'Obtener un módulo (sin aprobación: sin videos)' })
+  async findOne(@Request() req: any, @Param('id') id: string) {
+    const modulo = await this.modulesService.findOne(id);
+    if (!(await this.access.tieneAcceso(req.user))) ocultarModulo(modulo);
+    return modulo;
   }
 
   @Post()

@@ -123,7 +123,7 @@ export default function ProfilePage() {
 
   return (
     <StudentLayout>
-      <div className="p-6 space-y-6 max-w-5xl mx-auto">
+      <div className="p-4 sm:p-6 space-y-6">
         <div>
           <h1 className="font-brand text-[#00C0E7] text-2xl uppercase tracking-wide">Mi perfil</h1>
           <p className="text-gray-500 text-sm mt-1">Tu cuenta y los datos que aparecerán en tu constancia y certificado</p>

@@ -8,6 +8,8 @@ import { useProgressApi } from "@/hooks/useProgressApi";
 import { useAuth } from "@/hooks/useAuth";
 import { StudentLayout } from "@/components/ui/StudentLayout";
 import { SecureVideoPlayer } from "@/components/ui/SecureVideoPlayer";
+import { useEstadoAcceso } from "@/hooks/useAccessApi";
+import { AccesoBloqueado, BotonSolicitarAcceso } from "@/components/course/AccesoBloqueado";
 import { CourseResourcesPanel } from "@/components/ui/CourseResourcesPanel";
 import { LessonQuestions } from "@/components/course/LessonQuestions";
 import { QuizPlayer } from "@/components/course/QuizPlayer";
@@ -96,6 +98,9 @@ export default function CourseDetailPage() {
   const [selectedQuizId, setSelectedQuizId] = useState<string | null>(null);
   const [rating,         setRating]         = useState<{ promedio: number; total: number } | null>(null);
   const contenidoRef = useRef<HTMLDivElement>(null);
+  // Cuenta sin aprobar: puede explorar el temario, pero no abrir el contenido
+  const estadoAcceso = useEstadoAcceso();
+  const sinAcceso = estadoAcceso === "pendiente" || estadoAcceso === "bloqueado";
 
   useEffect(() => {
     if (!getToken()) { router.push("/login"); return; }
@@ -247,7 +252,7 @@ export default function CourseDetailPage() {
   // ── Render ────────────────────────────────────────────────────────────────
   return (
     <StudentLayout>
-      <div className="p-5 space-y-5 max-w-7xl mx-auto">
+      <div className="p-4 sm:p-6 space-y-5">
 
         {/* ── Breadcrumb ─────────────────────────────────────────────────── */}
         <nav className="flex items-center gap-2 text-sm text-gray-500">
@@ -303,7 +308,9 @@ export default function CourseDetailPage() {
 
           {/* CTA */}
           <div className="shrink-0 w-full sm:w-auto">
-            {enrolled ? (
+            {sinAcceso ? (
+              <BotonSolicitarAcceso curso={course.title} className="w-full sm:w-auto" />
+            ) : enrolled ? (
               <button
                 onClick={continuarCurso}
                 className="btn-red w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 text-sm"
@@ -326,7 +333,7 @@ export default function CourseDetailPage() {
         </div>
 
         {/* ── Pestañas ───────────────────────────────────────────────────── */}
-        <div className="flex border-b border-gray-800 gap-1 overflow-x-auto no-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0">
+        <div className="flex border-b border-gray-800 gap-1 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
           {TABS.map(([tab, texto]) => (
             <button
               key={tab}
@@ -383,7 +390,13 @@ export default function CourseDetailPage() {
                                 : "hover:bg-gray-800/60"
                             }`}
                           >
-                            <LessonIndicator completed={done} active={active} num={lIdx + 1} />
+                            {sinAcceso ? (
+                              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gray-800 text-gray-400" aria-label="Bloqueada">
+                                <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                              </span>
+                            ) : (
+                              <LessonIndicator completed={done} active={active} num={lIdx + 1} />
+                            )}
                             <span className={`line-clamp-1 ${
                               active ? "text-[#00C0E7] font-medium" : done ? "text-gray-300" : "text-gray-400"
                             }`}>
@@ -444,7 +457,9 @@ export default function CourseDetailPage() {
 
             {/* Reproductor y contenido de la lección */}
             <div className="space-y-4 scroll-mt-4 min-w-0" ref={contenidoRef}>
-              {selectedQuizId ? (
+              {sinAcceso && estadoAcceso ? (
+                <AccesoBloqueado estado={estadoAcceso} curso={course.title} />
+              ) : selectedQuizId ? (
                 enrolled ? (
                   <QuizPlayer
                     key={selectedQuizId}
@@ -584,7 +599,7 @@ export default function CourseDetailPage() {
                     ));
                   })()}
 
-                  <LessonQuestions key={selectedLesson.id} lessonId={selectedLesson.id} enrolled={enrolled} />
+                  <LessonQuestions key={`preguntas-${selectedLesson.id}`} lessonId={selectedLesson.id} enrolled={enrolled} />
 
                   {!enrolled && (
                     <div className="bg-[#111827] border border-[rgba(0,192,231,0.15)] rounded-2xl p-4 text-center">
@@ -629,7 +644,9 @@ export default function CourseDetailPage() {
         )}
 
         {/* ── Pestaña: Recursos ──────────────────────────────────────────── */}
-        {activeTab === "recursos" && <CourseResourcesPanel courseId={courseId} enrolled={enrolled} />}
+        {activeTab === "recursos" && (sinAcceso && estadoAcceso
+          ? <AccesoBloqueado estado={estadoAcceso} curso={course.title} />
+          : <CourseResourcesPanel courseId={courseId} enrolled={enrolled} />)}
 
         {/* ── Pestaña: Reseñas ───────────────────────────────────────────── */}
         {activeTab === "resenas" && (

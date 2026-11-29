@@ -110,7 +110,7 @@ export function ImageUpload({ currentUrl, onUpload, disabled }: ImageUploadProps
           onDrop={handleDrop}
           onDragOver={(e) => e.preventDefault()}
           onClick={() => !isDisabled && inputRef.current?.click()}
-          className={`flex h-48 cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed transition-colors ${
+          className={`flex min-h-48 cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-4 py-5 text-center transition-colors ${
             isDisabled
               ? "cursor-not-allowed border-gray-700 bg-[#0d0d0d] opacity-60"
               : "border-[rgba(0,192,231,0.35)] bg-[#0d0d0d] hover:border-[#00C0E7] hover:bg-[rgba(0,192,231,0.06)]"

@@ -8,18 +8,25 @@ import {
   Param,
   Delete,
   UseGuards,
+  Request,
 } from '@nestjs/common';
 import { CoursesService } from './courses.service';
 import { CreateCourseDto, UpdateCourseDto } from './dto/create-course.dto';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AdminAuthGuard } from '../auth/guards/admin-auth.guard';
+import { OptionalJwtAuthGuard } from '../auth/guards/optional-jwt.guard';
+import { AccessService } from '../access/access.service';
+import { ocultarCurso } from '../access/ocultar-contenido';
 
 @ApiTags('Courses')
 @ApiBearerAuth()
 @Controller('courses')
 export class CoursesController {
-  constructor(private readonly coursesService: CoursesService) {}
+  constructor(
+    private readonly coursesService: CoursesService,
+    private readonly access: AccessService,
+  ) {}
 
   @Post()
   @UseGuards(JwtAuthGuard, AdminAuthGuard)
@@ -51,9 +58,11 @@ export class CoursesController {
   }
 
   @Get(':id')
-  @ApiOperation({ summary: 'Obtener un curso por ID' })
-  async findOne(@Param('id') id: string) {
+  @UseGuards(OptionalJwtAuthGuard)
+  @ApiOperation({ summary: 'Obtener un curso por ID (sin aprobación: temario sin videos)' })
+  async findOne(@Request() req: any, @Param('id') id: string) {
     const course = await this.coursesService.findOne(id);
+    if (!(await this.access.tieneAcceso(req.user))) ocultarCurso(course);
     return { success: true, data: course };
   }
 

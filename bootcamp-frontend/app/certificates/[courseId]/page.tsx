@@ -11,6 +11,7 @@ import { SocialIcon } from "@/components/ui/SocialIcon";
 import { BrandLogo, ICONO_SRC } from "@/components/ui/BrandLogo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { ConstanciaHoja } from "@/components/certificates/ConstanciaHoja";
+import { BotonSolicitarAcceso } from "@/components/course/AccesoBloqueado";
 
 // Logo original de la empresa en alta resolución (versión para fondo oscuro)
 const LOGO_ORIGINAL = "/brand/logo-sijb-original.png";
@@ -55,7 +56,7 @@ function Sello({ texto }: { texto: string }) {
       <circle cx="100" cy="100" r="89" fill="none" stroke="#E31E24" strokeWidth="1.6" />
       <circle cx="100" cy="100" r="58" fill="#111111" stroke="#00C0E7" strokeWidth="2.5" />
       {/* textLength reparte el texto exacto en la circunferencia (2π·74 ≈ 462) */}
-      <text fill="#111111" fontSize="12.5" fontWeight="700" style={{ fontFamily: "Anton, Impact, sans-serif" }}>
+      <text fill="#111111" fontSize="12.5" fontWeight="700" style={{ fontFamily: "var(--fuente)" }}>
         <textPath href="#arcoSello" startOffset="0" textLength="458" lengthAdjust="spacingAndGlyphs">
           {texto}
         </textPath>
@@ -91,7 +92,7 @@ export default function CertificatePage() {
 
   const [cert, setCert] = useState<CertData | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [codigoError, setCodigoError] = useState<"EXAMEN_FINAL" | "PERFIL_INCOMPLETO" | undefined>();
+  const [codigoError, setCodigoError] = useState<"EXAMEN_FINAL" | "PERFIL_INCOMPLETO" | "ACCESO_PENDIENTE" | undefined>();
   const [loading, setLoading] = useState(true);
   const [hayFirma, setHayFirma] = useState(true);
   const [origen, setOrigen] = useState("");
@@ -138,12 +139,14 @@ export default function CertificatePage() {
       <div className="max-w-md text-center card-dark p-10">
         <div className="flex justify-center mb-6"><BrandLogo width={260} align="center" /></div>
         <h2 className="font-brand text-[#E31E24] text-xl uppercase tracking-wide mb-3">
-          {codigoError === "EXAMEN_FINAL" ? "Último paso: examen final" : codigoError === "PERFIL_INCOMPLETO" ? "Completa tus datos" : "Documento no disponible"}
+          {codigoError === "ACCESO_PENDIENTE" ? "Cuenta pendiente de aprobación" : codigoError === "EXAMEN_FINAL" ? "Último paso: examen final" : codigoError === "PERFIL_INCOMPLETO" ? "Completa tus datos" : "Documento no disponible"}
         </h2>
         <p className="text-gray-400 text-sm mb-6">
           {error ?? "Necesitas completar el 100% del curso para obtener tu constancia."}
         </p>
-        {codigoError === "EXAMEN_FINAL" ? (
+        {codigoError === "ACCESO_PENDIENTE" ? (
+          <BotonSolicitarAcceso />
+        ) : codigoError === "EXAMEN_FINAL" ? (
           <Link href={`/courses/${courseId}?examen=final`} className="btn-red text-sm px-6 py-2.5">Rendir el examen final</Link>
         ) : codigoError === "PERFIL_INCOMPLETO" || (error && /Mi perfil/i.test(error)) ? (
           <Link href={`/profile?volver=/certificates/${courseId}`} className="btn-red text-sm px-6 py-2.5">Completar mis datos</Link>
@@ -277,12 +280,12 @@ export default function CertificatePage() {
               </div>
 
               {/* Alumno */}
-              <p className="text-gray-600 italic" style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "1.45cqw", marginTop: "2.2cqw" }}>
+              <p className="text-gray-600 italic" style={{ fontSize: "1.45cqw", marginTop: "2.2cqw" }}>
                 {T.intro}
               </p>
               <p
                 className="font-bold text-[#0d0d0d] leading-tight"
-                style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "3.9cqw", marginTop: "0.6cqw", maxWidth: "80cqw" }}
+                style={{ fontSize: "3.9cqw", marginTop: "0.6cqw", maxWidth: "80cqw" }}
               >
                 {cert.studentName}
               </p>
@@ -294,7 +297,7 @@ export default function CertificatePage() {
               )}
 
               {/* Curso */}
-              <p className="text-gray-700" style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "1.45cqw", marginTop: "1.6cqw" }}>
+              <p className="text-gray-700" style={{ fontSize: "1.45cqw", marginTop: "1.6cqw" }}>
                 {T.accion}
               </p>
               <p className="font-brand uppercase text-[#00C0E7] leading-tight" style={{ fontSize: "2.6cqw", letterSpacing: "0.04em", marginTop: "0.7cqw", maxWidth: "78cqw" }}>

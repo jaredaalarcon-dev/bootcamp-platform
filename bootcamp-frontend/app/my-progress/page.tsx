@@ -128,7 +128,7 @@ export default function MyProgressPage() {
 
   return (
     <StudentLayout>
-      <div className="p-6 space-y-6 max-w-6xl mx-auto">
+      <div className="p-4 sm:p-6 space-y-6">
         <div>
           <h1 className="font-brand text-[#00C0E7] text-2xl uppercase tracking-wide">Mi Progreso</h1>
           <p className="text-gray-500 text-sm mt-1">Revisa tu avance en cada curso y lo que te falta para terminar</p>

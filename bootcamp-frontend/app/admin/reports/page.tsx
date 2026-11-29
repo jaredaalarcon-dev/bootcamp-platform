@@ -719,7 +719,7 @@ export default function AdminReportsPage() {
       {/* ── Encabezado ─────────────────────────────────────────────── */}
       <div className="rx-in flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 className="font-brand text-2xl uppercase tracking-wide text-(--rx-accent)">Reportes y Métricas</h1>
+          <h1 className="text-2xl text-(--rx-ink)">Reportes y Métricas</h1>
           <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-(--rx-ink-3)">
             Análisis de inscripciones, progreso y actividad de la plataforma
             {data && !cargando && (

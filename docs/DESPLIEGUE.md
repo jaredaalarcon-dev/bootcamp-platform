@@ -127,6 +127,7 @@ un minuto en volver. Para evitarlo:
 | Render dice "FRONTEND_URL es obligatorio" o "JWT_SECRET es obligatorio" | Falta esa variable en Render → Environment. |
 | El enlace del correo de confirmación lleva a localhost | Falta el paso 3 (Site URL en Supabase). |
 | `/health` dice `"database":"error"` | `DATABASE_URL` incorrecta en Render. |
+| En «Aprobar alumnos» sale *"Primero ejecuta en Supabase el archivo…"* | Falta ejecutar `database/2026-11-acceso-alumnos.sql` (mientras tanto nadie queda bloqueado). |
 | Error al abrir notificaciones, preguntas, reseñas o cuestionarios (`relation "notifications" does not exist`) | Falta ejecutar `database/2026-11-comunidad.sql` en Supabase (ver «Actualizaciones de la base de datos»). |
 
 ---
@@ -144,6 +145,7 @@ Cuando una actualización trae tablas nuevas, se agregan una sola vez desde Supa
 | Fecha | Archivo | Qué agrega |
 |---|---|---|
 | Nov. 2026 | `bootcamp-backend/database/2026-11-comunidad.sql` | Notificaciones, preguntas por lección, reseñas y cuestionarios (6 tablas) |
+| Nov. 2026 | `bootcamp-backend/database/2026-11-acceso-alumnos.sql` | Aprobación de alumnos: los nuevos registros esperan que el admin los apruebe (los alumnos actuales quedan aprobados) |
 
 ### Cargar los cuestionarios de los cursos
 

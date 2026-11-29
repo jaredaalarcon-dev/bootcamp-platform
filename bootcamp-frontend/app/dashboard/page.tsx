@@ -88,9 +88,9 @@ export default function DashboardPage() {
           <div className="absolute inset-0 bg-gradient-to-r from-[#0d0d0d]/90 via-[#0d0d0d]/60 to-[#0d0d0d]/30" />
           <div className="relative z-10 flex items-center justify-between w-full px-8 py-6">
             <div>
-              <h2 className="font-brand text-[#00C0E7] text-3xl uppercase tracking-wide">
+              <h1 className="text-white">
                 ¡Hola, {nombre}!
-              </h2>
+              </h1>
               <p className="text-gray-300 text-sm mt-1">
                 Sigue aprendiendo, cada paso te acerca a tus metas.
               </p>

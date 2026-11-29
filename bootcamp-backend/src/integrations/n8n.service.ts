@@ -13,7 +13,8 @@ import { ConfigService } from '@nestjs/config';
 import { createHmac, randomUUID } from 'crypto';
 
 export const EVENTOS_N8N = {
-  'alumno.registrado': 'Un alumno nuevo creó su cuenta',
+  'alumno.registrado': 'Un alumno nuevo creó su cuenta (queda pendiente de aprobación)',
+  'alumno.aprobado': 'El admin aprobó el acceso de un alumno',
   'curso.inscripcion': 'Un alumno se inscribió en un curso',
   'curso.completado': 'Un alumno completó el 100 % de un curso',
   'examen_final.aprobado': 'Un alumno aprobó el examen final (constancia habilitada)',

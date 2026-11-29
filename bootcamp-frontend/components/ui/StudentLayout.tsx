@@ -8,6 +8,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { TermsGate } from "@/components/legal/TermsGate";
+import { useEstadoAcceso } from "@/hooks/useAccessApi";
+import { AvisoAccesoPendiente } from "@/components/course/AccesoBloqueado";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 
 const NAV = [
@@ -95,6 +97,7 @@ export function StudentLayout({ children, topbar }: Props) {
   // el HTML del servidor y el del navegador coincidan.
   const [user, setUser] = useState<ReturnType<typeof getUser>>(null);
   useEffect(() => { setUser(getUser()); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const estadoAcceso = useEstadoAcceso();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleLogout = () => { logout(); router.push("/login"); };
@@ -161,7 +164,7 @@ export function StudentLayout({ children, topbar }: Props) {
   );
 
   return (
-    <div className="flex h-screen bg-[#0d0d0d] overflow-hidden">
+    <div className="zona-app flex h-screen bg-[#0d0d0d] overflow-hidden">
       <TermsGate />
       {/* Sidebar desktop */}
       <div className="hidden lg:flex lg:w-60 lg:flex-col lg:shrink-0">
@@ -219,6 +222,7 @@ export function StudentLayout({ children, topbar }: Props) {
 
         {/* Page content */}
         <main className="flex-1 overflow-y-auto">
+          {estadoAcceso && <AvisoAccesoPendiente estado={estadoAcceso} />}
           {children}
         </main>
       </div>

@@ -20,7 +20,9 @@ Guía paso a paso para pasar la plataforma de **Vercel + Render** a **cPanel**.
      (o que te cambie a un plan con Node.js). Sin eso la plataforma no puede funcionar en cPanel.
 2. Al crear una aplicación verás la lista **Node.js version**: debe haber **20 o superior**
    (mejor 22). Si solo hay 18 o menos, pídele al proveedor una versión más nueva.
-3. Ten a mano las **variables de entorno de Render** (Render → tu servicio → *Environment*).
+3. Si aún no lo hiciste, ejecuta en Supabase → **SQL Editor** el archivo
+   `bootcamp-backend/database/2026-11-acceso-alumnos.sql` (aprobación de alumnos).
+4. Ten a mano las **variables de entorno de Render** (Render → tu servicio → *Environment*).
    Vas a copiar los mismos valores.
 
 ---

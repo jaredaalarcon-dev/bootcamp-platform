@@ -168,7 +168,7 @@ export default function AdminBlogPage() {
 
   return (
     <div className="p-6">
-      <div className="mx-auto max-w-5xl space-y-8">
+      <div className="space-y-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h1 className="font-brand text-[#00C0E7] text-2xl uppercase tracking-wide">Blog y Redes</h1>

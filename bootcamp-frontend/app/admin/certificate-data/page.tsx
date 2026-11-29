@@ -124,7 +124,7 @@ export default function AdminCertificateDataPage() {
   };
 
   return (
-    <div className="p-4 sm:p-6 max-w-6xl mx-auto space-y-5">
+    <div className="p-4 sm:p-6 space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
         <div>
           <h1 className="font-brand text-[#00C0E7] text-2xl uppercase tracking-wide">Datos para certificados</h1>

@@ -65,8 +65,8 @@ y un Libro de Reclamaciones virtual según la normativa peruana. Todo funcionand
 <td valign="top" width="50%">
 
 #### 👩‍🎓 Para el alumno
-- Registro e inicio de sesión seguro
-- Catálogo de cursos por categorías y búsqueda
+- Registro gratis e inicio de sesión seguro
+- Catálogo de cursos por categorías y búsqueda: se explora gratis; el contenido se abre cuando el admin **aprueba la cuenta** (se solicita por WhatsApp con un botón)
 - Reproductor de lecciones con progreso automático
 - **Cuestionarios** al final de cada módulo o después de una lección, con nota al instante y reintentos
 - **Examen final** que se desbloquea al 100 % y habilita la constancia
@@ -84,6 +84,7 @@ y un Libro de Reclamaciones virtual según la normativa peruana. Todo funcionand
 
 #### 🛠️ Para el administrador
 - Cursos, categorías, módulos y lecciones
+- **Aprobar alumnos**: pendientes, aprobados y bloqueados; búsqueda por nombre o correo y aviso automático al alumno
 - **Cuestionarios** con editor de preguntas, respuesta correcta, explicación y estadísticas (intentos, nota promedio, aprobados)
 - **Preguntas y reseñas**: responde dudas por lección (con contador de pendientes) y oculta reseñas inapropiadas
 - **Datos para certificados**: lo que cada alumno registró para su constancia, con exportación a Excel

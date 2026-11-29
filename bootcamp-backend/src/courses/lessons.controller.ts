@@ -14,6 +14,7 @@ import { CreateLessonDto, UpdateLessonDto } from './dto/create-lesson.dto';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AdminAuthGuard } from '../auth/guards/admin-auth.guard';
+import { AccesoAprobadoGuard } from '../access/access.guard';
 
 @ApiTags('Lessons')
 @ApiBearerAuth()
@@ -22,7 +23,8 @@ export class LessonsController {
   constructor(private readonly lessonsService: LessonsService) {}
 
   @Get(':id')
-  @ApiOperation({ summary: 'Obtener una lección con su video' })
+  @UseGuards(JwtAuthGuard, AccesoAprobadoGuard)
+  @ApiOperation({ summary: 'Obtener una lección con su video (solo alumnos aprobados)' })
   findOne(@Param('id') id: string) {
     return this.lessonsService.findOne(id);
   }
