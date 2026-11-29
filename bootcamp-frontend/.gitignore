@@ -45,3 +45,4 @@ next-env.d.ts
 
 # Carpeta generada por npm run build:cpanel
 /deploy-cpanel/
+/deploy-cpanel.zip

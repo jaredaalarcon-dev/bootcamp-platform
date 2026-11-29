@@ -47,8 +47,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeSync />
         {children}
         <JBAssist />
-        {/* Visitas anónimas y sin cookies (solo funciona publicado en Vercel; en tu PC no hace nada) */}
-        <Analytics />
+        {/* Visitas anónimas y sin cookies: solo existe en Vercel (en cPanel daría error 404) */}
+        {process.env.VERCEL ? <Analytics /> : null}
         <Toaster
           position="top-right"
           toastOptions={{

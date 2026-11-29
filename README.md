@@ -225,6 +225,7 @@ bootcamp-platform/
 │   ├── database/schema.sql     Base de datos completa (25 tablas + RLS)
 │   └── material-cursos/        Guías PDF y kits ZIP de 7 cursos
 ├── docs/DESPLIEGUE.md          Guía paso a paso (Vercel + Render + Supabase)
+├── docs/CPANEL.md              Guía para subirlo a cPanel
 └── render.yaml                 Configuración del backend en Render
 ```
 
@@ -309,7 +310,7 @@ npm run dev
 | Base de datos, login y archivos | **Supabase** | Free |
 | Mantenerlo despierto | **GitHub Actions** + **cron-job.org** visitan `/health` cada 10 min | Gratis |
 
-Guía completa, paso a paso y con capturas: **[`docs/DESPLIEGUE.md`](docs/DESPLIEGUE.md)**. También incluye cómo pasar a **cPanel** más adelante.
+Guía completa, paso a paso y con capturas: **[`docs/DESPLIEGUE.md`](docs/DESPLIEGUE.md)**. Para subirlo a **cPanel**: **[`docs/CPANEL.md`](docs/CPANEL.md)** (`npm run build:cpanel`).
 
 <a id="seguridad"></a>
 

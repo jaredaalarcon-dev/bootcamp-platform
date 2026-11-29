@@ -166,38 +166,7 @@ Ver la guía [`N8N.md`](N8N.md).
 
 ---
 
-## 6. Más adelante: pasar a cPanel
+## 6. Pasar a cPanel
 
-Cuando la empresa tenga un hosting con **cPanel**, se puede mover el frontend y el backend
-allí. **Supabase se queda igual** (base de datos, login y archivos en la nube), así no hay que
-migrar datos.
-
-**Requisito del hosting:** que cPanel tenga **"Setup Node.js App"** con Node.js **20 o superior**.
-Muchos planes compartidos básicos no lo incluyen: pregúntale al proveedor antes de contratar.
-
-### Frontend
-En tu PC, dentro de `bootcamp-frontend`, crea un archivo `.env.production.local` con:
-```
-NEXT_PUBLIC_API_URL=https://api.tudominio.com/v1
-NEXT_PUBLIC_SITE_URL=https://tudominio.com
-```
-y ejecuta:
-```
-npm run build:cpanel
-```
-Se crea la carpeta **`deploy-cpanel/`**. Súbela al servidor y en **Setup Node.js App**:
-- Application startup file: `server.js`
-- Variable: `NODE_ENV=production`
-- Pulsa **Restart**. (Instrucciones también en `deploy-cpanel/LEEME-CPANEL.txt`.)
-
-### Backend
-1. En tu PC, dentro de `bootcamp-backend`: `npm run build` (crea la carpeta `dist/`).
-2. Sube al servidor: `dist/`, `package.json`, `package-lock.json` y `material-cursos/`.
-3. En **Setup Node.js App** crea otra aplicación (por ejemplo en el subdominio `api.tudominio.com`):
-   - Application startup file: `dist/main.js`
-   - Variables de entorno: las mismas del paso 1 (con `FRONTEND_URL=https://tudominio.com`)
-   - Pulsa **Run NPM Install** y luego **Restart**.
-4. Prueba `https://api.tudominio.com/health`.
-5. Actualiza **Site URL** en Supabase (paso 3) con tu dominio.
-
-> El keep-alive no hace falta en cPanel (no se apaga), pero no estorba si lo dejas.
+Guía completa, paso a paso: **[`CPANEL.md`](CPANEL.md)**. Se preparan los paquetes con
+`npm run build:cpanel` (en `bootcamp-backend` y en `bootcamp-frontend`); Supabase se queda igual.
