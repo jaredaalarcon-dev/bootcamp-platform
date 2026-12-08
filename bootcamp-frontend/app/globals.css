@@ -763,52 +763,48 @@ html.light .lp-rotativas { color: #0086a8; }
 
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   Zonas del alumno y del admin: una sola escala de letra y sin negritas
+   Escala única de letra (alumno, admin, login/registro, términos, libro…)
    ───────────────────────────────────────────────────────────────────────────
-   Título → un tamaño · Subtítulo → un tamaño · Texto → un tamaño
-   (y «detalle» solo para etiquetas pequeñas). Blanco sobre oscuro y negro
-   sobre claro. Se aplica a todo lo que está dentro de .zona-app.
+   El MISMO tamaño en celular, tablet, laptop y PC:
+     Título      24 px · peso medio
+     Subtítulo   18 px · peso medio
+     Texto       15 px · normal  (todo el contenido, etiquetas de formulario,
+                                  fechas, botones, menús, tablas)
+     Insignia    13 px · solo etiquetas tipo "Pendiente", "Publicado"
+   Un solo estilo: sin negrita, sin cursiva, sin MAYÚSCULAS forzadas y sin
+   letras separadas. Blanco sobre oscuro y negro sobre claro.
+   (La página de inicio y la hoja de la constancia tienen su propio diseño.)
    ═══════════════════════════════════════════════════════════════════════════ */
 .zona-app {
-  --t-titulo: 1.625rem;     /* 26 px */
+  --t-titulo: 1.5rem;       /* 24 px */
   --t-subtitulo: 1.125rem;  /* 18 px */
   --t-texto: 0.9375rem;     /* 15 px */
-  --t-detalle: 0.8125rem;   /* 13 px */
+  --t-insignia: 0.8125rem;  /* 13 px */
   font-family: var(--fuente);
   font-size: var(--t-texto);
+  line-height: 1.55;
 }
-@media (max-width: 640px) {
-  .zona-app { --t-titulo: 1.375rem; --t-subtitulo: 1.0625rem; }
-}
-.zona-app .font-brand, .zona-app .font-mono, .zona-app .font-serif { font-family: var(--fuente); }
-.zona-app .font-brand { font-weight: 500; }
+/* Un solo estilo de letra */
+.zona-app, .zona-app * { letter-spacing: normal; text-transform: none; font-style: normal; }
+.zona-app :is(.font-brand, .font-mono, .font-serif) { font-family: var(--fuente); }
 .zona-app .font-mono { font-variant-numeric: tabular-nums; }
+/* Sin negritas: títulos, subtítulos, botones y etiquetas en peso medio; el resto normal */
+.zona-app :is(.font-bold, .font-semibold, .font-extrabold, .font-black, b, strong, h1, h2, h3, h4, h5, h6,
+  th, label, .label-dark, button, .btn-red, .btn-cyan, .font-brand, .font-medium) { font-weight: 500; }
 
-/* Tamaños (el texto normal se hereda de .zona-app; estas clases lo ajustan) */
-.zona-app h1 { font-size: var(--t-titulo); line-height: 1.25; }
-.zona-app :is(h2, h3) { font-size: var(--t-subtitulo); line-height: 1.35; }
-.zona-app :is(.text-sm, .text-base, .text-\[14px\], .text-\[15px\], .text-\[16px\]) { font-size: var(--t-texto); }
-.zona-app :is(th, .text-xs, .text-\[9px\], .text-\[10px\], .text-\[11px\], .text-\[12px\], .text-\[13px\]) { font-size: var(--t-detalle); }
-.zona-app :is(.text-lg, .text-xl, .text-\[17px\], .text-\[18px\], .text-\[20px\]) { font-size: var(--t-subtitulo); line-height: 1.35; }
-.zona-app :is(.text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-\[28px\], .text-\[32px\]) { font-size: var(--t-titulo); line-height: 1.25; }
-/* Tamaños que cambian según la pantalla (sm:, md:, lg:…) siguen la misma escala */
-.zona-app :is([class*="sm:text-base"], [class*="md:text-base"]) { font-size: var(--t-texto); }
-.zona-app :is([class*="sm:text-[11px]"], [class*="sm:text-xs"]) { font-size: var(--t-detalle); }
-.zona-app :is([class*="sm:text-lg"], [class*="sm:text-xl"], [class*="md:text-xl"]) { font-size: var(--t-subtitulo); }
-.zona-app :is([class*="sm:text-2xl"], [class*="sm:text-3xl"], [class*="sm:text-4xl"], [class*="sm:text-5xl"], [class*="sm:text-6xl"],
-  [class*="md:text-3xl"], [class*="md:text-4xl"], [class*="lg:text-4xl"], [class*="xl:text-6xl"]) { font-size: var(--t-titulo); line-height: 1.25; }
-/* Etiquetas en una sola línea */
-.zona-app span.rounded-full { white-space: nowrap; }
-/* El título de la página y los subtítulos mandan aunque tengan otra clase de tamaño */
-.zona-app h1:is(.text-xs, .text-sm, .text-base, .text-lg, .text-xl) { font-size: var(--t-titulo); }
-.zona-app :is(h2, h3):is(.text-xs, .text-sm, .text-base, .text-2xl, .text-3xl, .text-4xl) { font-size: var(--t-subtitulo); }
-
-/* Sin negritas (texto ancho): títulos y botones en peso medio, el resto normal */
-.zona-app :is(.font-bold, .font-semibold, .font-extrabold, .font-black, b, strong) { font-weight: 500; }
-.zona-app :is(h1, h2, h3, h4, th, .font-medium, button, .btn-red, .btn-cyan) { font-weight: 500; }
-/* Sin MAYÚSCULAS forzadas ni letras separadas */
-.zona-app :is(.uppercase, .th-brand) { text-transform: none; }
-.zona-app :is(.tracking-wide, .tracking-wider, .tracking-widest, .tracking-tight, .tracking-tighter, [class*="tracking-["], .font-brand, .th-brand) { letter-spacing: normal; }
+/* Tamaños: todo el texto es 15 px… */
+.zona-app :is(.text-xs, .text-sm, .text-base, .text-\[8px\], .text-\[9px\], .text-\[10px\], .text-\[11px\], .text-\[12px\], .text-\[13px\], .text-\[14px\], .text-\[15px\], .text-\[16px\],
+  .label-dark, .input-dark, .input-auth, input, select, textarea, label) { font-size: var(--t-texto); }
+/* …los subtítulos 18 px… */
+.zona-app :is(h2, h3, .text-lg, .text-xl) { font-size: var(--t-subtitulo); line-height: 1.35; }
+/* …y los títulos 24 px (también los números grandes de los indicadores) */
+.zona-app :is(h1, .text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-6xl, .text-7xl, .text-\[26px\], .text-\[34px\]) { font-size: var(--t-titulo); line-height: 1.25; }
+/* La etiqueta (h1/h2/h3) manda sobre la clase de tamaño */
+.zona-app h1:is(.text-xs, .text-sm, .text-base, .text-lg, .text-xl, .text-\[8px\], .text-\[9px\], .text-\[10px\], .text-\[11px\], .text-\[12px\], .text-\[13px\], .text-\[14px\], .text-\[15px\], .text-\[16px\]) { font-size: var(--t-titulo); }
+.zona-app :is(h2, h3):is(.text-xs, .text-sm, .text-base, .text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-\[8px\], .text-\[9px\], .text-\[10px\], .text-\[11px\], .text-\[12px\], .text-\[13px\], .text-\[14px\], .text-\[15px\], .text-\[16px\]) { font-size: var(--t-subtitulo); }
+/* Insignias pequeñas (Pendiente, Publicado, Completo…) y encabezados de tabla */
+.zona-app :is(th, span.rounded-full[class*="px-"], .insignia) { font-size: var(--t-insignia); }
+.zona-app span.rounded-full[class*="px-"] { white-space: nowrap; }
 
 /* Colores: blanco sobre oscuro (las zonas blancas, como la vista de la constancia, no cambian) */
 .zona-app :is(h1, h2, h3):not(.keep-theme *, .bg-white *) { color: #ffffff; }

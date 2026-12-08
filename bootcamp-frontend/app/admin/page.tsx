@@ -6,7 +6,7 @@ import { useAdminApi, AdminStats } from "@/hooks/useAdminApi";
 
 function StatCard({ value, label, icon, color }: { value: string | number; label: string; icon: React.ReactNode; color: string }) {
   return (
-    <div className="bg-[#111827] border border-[rgba(0,192,231,0.15)] rounded-xl p-5 flex items-center gap-4">
+    <div className="bg-[#111827] border border-[rgba(0,192,231,0.15)] rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 min-w-0">
       <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${color}`}>{icon}</div>
       <div>
         <p className="font-brand text-[#00C0E7] text-3xl leading-none">{value}</p>

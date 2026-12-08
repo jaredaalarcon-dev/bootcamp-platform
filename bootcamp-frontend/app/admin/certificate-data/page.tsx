@@ -138,7 +138,7 @@ export default function AdminCertificateDataPage() {
           {[["Alumnos", datos.total], ["Con datos", datos.conDatos], ["Con foto", datos.conFoto]].map(([t, v]) => (
             <div key={t as string} className={`${card} p-3 sm:p-4`}>
               <p className="text-[10px] sm:text-[11px] uppercase tracking-wide text-gray-500">{t}</p>
-              <p className="font-brand text-[#00C0E7] text-xl sm:text-2xl mt-1">{v}</p>
+              <p className="font-brand text-[#00C0E7] text-2xl mt-1">{v}</p>
             </div>
           ))}
         </div>

@@ -22,12 +22,12 @@ export default function MyCoursesPage() {
   return (
     <StudentLayout>
       <div className="p-6">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
           <div>
             <h1 className="font-brand text-[#00C0E7] text-2xl uppercase tracking-wide">Mis Cursos</h1>
             <p className="text-gray-500 text-sm mt-1">Continúa aprendiendo donde lo dejaste</p>
           </div>
-          <Link href="/courses" className="btn-red text-sm py-2 px-4">+ Explorar más</Link>
+          <Link href="/courses" className="btn-red text-sm py-2 px-4 whitespace-nowrap self-start sm:self-auto">+ Explorar más</Link>
         </div>
 
         {loading ? (

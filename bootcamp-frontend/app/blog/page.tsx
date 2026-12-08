@@ -331,7 +331,7 @@ export default function BlogPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0d0d0d]">
+    <div className="zona-app min-h-screen bg-[#0d0d0d]">
       <header className="border-b border-[rgba(0,192,231,0.12)] bg-[#111827]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
           <Link href="/" className="min-w-0"><BrandLogo width={210} className="hidden sm:flex" /><BrandLogo width={150} className="sm:hidden" /></Link>

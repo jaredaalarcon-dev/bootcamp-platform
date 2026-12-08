@@ -41,7 +41,7 @@ export function LegalDocument({ tipo, titulo, intro, secciones }: Props) {
   }, [secciones]);
 
   return (
-    <div className="min-h-screen bg-[#0d0d0d]">
+    <div className="zona-app min-h-screen bg-[#0d0d0d]">
       {/* Barra superior */}
       <header className="sticky top-0 z-30 border-b border-[rgba(0,192,231,0.12)] bg-[#0d0d0d] print:hidden">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3">

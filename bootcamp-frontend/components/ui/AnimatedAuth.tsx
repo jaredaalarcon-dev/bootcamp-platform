@@ -301,7 +301,7 @@ export function AuthShell({
     <div className="flex min-h-[100dvh] bg-[#0d0d0d]">
       <PanelMarca variante={variante} {...panel} />
 
-      <div className="relative flex w-full lg:w-1/2 flex-col">
+      <div className="zona-app relative flex w-full lg:w-1/2 flex-col">
         <div className="absolute right-4 top-4 lg:right-5 lg:top-5 z-20"><ThemeToggle /></div>
         <PanelMovil variante={variante} titulo={panel.titulo} resaltado={panel.resaltado} />
         <div className="flex flex-1 items-center justify-center px-6 pt-8 pb-10 lg:py-14 sm:px-[10%]">

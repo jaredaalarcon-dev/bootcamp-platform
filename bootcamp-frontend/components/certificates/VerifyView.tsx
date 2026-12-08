@@ -36,7 +36,7 @@ export function VerifyView({ initialCode = "" }: { initialCode?: string }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#0d0d0d] flex flex-col">
+    <div className="zona-app min-h-screen bg-[#0d0d0d] flex flex-col">
       <header className="border-b border-[rgba(0,192,231,0.12)] bg-[#111827]">
         <div className="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
           <Link href="/"><BrandLogo width={170} /></Link>
